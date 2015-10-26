@@ -1,16 +1,19 @@
 ## Current version
 
-* Switched from OpenMP to C++11 threads.
-* Switched from `new` / `malloc()` to `mmap()`, reducing multithreaded memory usage significantly.
-* `BlockArray` uses now 8 MB blocks instead of 1 MB blocks, changing the native file format.
-* More space-efficient rank/select construction for the BWT.
-* Formats: RopeBWT (new), faster writing in SGA format.
+* File formats:
+  * Support for the RopeBWT format (very similar to the SGA format).
+  * Faster writing in the SGA format.
 * `bwt_merge`: Several improvements:
   * Multiple input files in different formats.
   * Faster RA/BWT merging.
   * Multithreaded verification.
   * Adjustable temp directory.
   * Better default parameters.
+* Technical:
+  * Switched from OpenMP to C++11 threads.
+  * Switched from `new` / `malloc()` to `mmap()`, reducing multithreaded memory usage by tens of gigabytes. 
+  * `BlockArray` uses now 8 MB blocks instead of 1 MB blocks, changing the native file format.
+  * More space-efficient rank/select construction for the BWT.
 
 ## Releases
 
@@ -50,4 +53,3 @@
   * all intermediate results
 * `bwt_merge`: Option to use different merge parameters for each merge.
 * `bwt_convert`: Build rank/select only when necessary.
-* Documentation in the wiki.
