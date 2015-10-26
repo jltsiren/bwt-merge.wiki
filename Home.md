@@ -1,6 +1,6 @@
-Documentation will appear here...
+## Documentation
 
 * [[BWT construction|BWTConstruction]]
 * [[BWT formats|BWTFormats]]
-* [[BWT-merge performance|Performance]]
+* [[Performance|Performance]]
 * [[Version history|VersionHistory]]
