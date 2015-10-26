@@ -14,12 +14,12 @@
 
 ## Releases
 
-### Version 0.2.1
+### v0.2.1 (2015-09-28)
 
 * Minor performance update.
 * Faster construction of the rank array and the rank/select structures.
 
-### Version 0.2
+### v0.2 (2015-09-25)
 
 * The second pre-release.
 * The native BWT format has a header.
@@ -27,7 +27,7 @@
 * `bwt_convert`: Converts between multiple BWT formats.
 * `bwt_merge`: Optimizations, adjustable merge parameters.
 
-### Version 0.1
+### v0.1 (2015-09-16)
 
 * The first pre-release.
 * `sga_inspect` for inspecting BWT files in the SGA format.
