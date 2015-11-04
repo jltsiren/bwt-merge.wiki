@@ -1,5 +1,12 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v0.3 (2015-11-04)
+
+* The first actual release.
 * File formats:
   * Support for the RopeBWT format (very similar to the SGA format).
   * Faster writing in the SGA format.
@@ -14,8 +21,6 @@
   * Switched from `new` / `malloc()` to `mmap()`, reducing multithreaded memory usage by tens of gigabytes. 
   * `BlockArray` uses now 8 MB blocks instead of 1 MB blocks, changing the native file format.
   * More space-efficient rank/select construction for the BWT.
-
-## Releases
 
 ### v0.2.1 (2015-09-28)
 
