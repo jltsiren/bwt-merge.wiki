@@ -10,18 +10,18 @@ The input consists of several BWT files from the Read Server project. Each of th
 |SGA + index  |48.3 GB|48.4 GB|32.6 GB|40.6 GB|  152 GB|
 |Native format|38.5 GB|38.7 GB|26.6 GB|32.7 GB|  117 GB|
 
-|Parameters|  Time|     Speed|Memory|  Disk|
-|----------|:----:|:--------:|:----:|:----:|
-|r128b256m5|35.7 h|8.27 Mbp/s|145 GB|306 GB|
-|r128b256m6|31.4 h|9.40 Mbp/s|155 GB|288 GB|
-|r128b512m4|34.3 h|8.60 Mbp/s|152 GB|306 GB|
-|r128b512m5|32.4 h|9.10 Mbp/s|162 GB|289 GB|
-|r256b256m5|35.4 h|8.34 Mbp/s|149 GB|306 GB|
-|r256b256m6|33.5 h|8.80 Mbp/s|158 GB|287 GB|
-|r256b512m4|33.8 h|8.74 Mbp/s|155 GB|305 GB|
-|r256b512m5|31.4 h|9.40 Mbp/s|166 GB|288 GB|
+|Parameters          |  Time|     Speed|Memory|  Disk|
+|--------------------|:----:|:--------:|:----:|:----:|
+|`-r 128 -b 256 -m 5`|35.7 h|8.27 Mbp/s|145 GB|306 GB|
+|`-r 128 -b 256 -m 6`|31.4 h|9.40 Mbp/s|155 GB|288 GB|
+|`-r 128 -b 512 -m 4`|34.3 h|8.60 Mbp/s|152 GB|306 GB|
+|`-r 128 -b 512 -m 5`|32.4 h|9.10 Mbp/s|162 GB|289 GB|
+|`-r 256 -b 256 -m 5`|35.4 h|8.34 Mbp/s|149 GB|306 GB|
+|`-r 256 -b 256 -m 6`|33.5 h|8.80 Mbp/s|158 GB|287 GB|
+|`-r 256 -b 512 -m 4`|33.8 h|8.74 Mbp/s|155 GB|305 GB|
+|`-r 256 -b 512 -m 5`|31.4 h|9.40 Mbp/s|166 GB|288 GB|
 
-The experiments were run on a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory, using a 0.5 TB local disk for the temporary files. `rXbYmZ` indicates X-megabyte **run buffers**, Y-megabyte **thread buffers**, and Z **merge buffers**. The measured times include disk I/O and index verification.
+The experiments were run on a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory, using a 0.5 TB local disk for the temporary files. `-r X -b Y -m Z` indicates X-megabyte **run buffers**, Y-megabyte **thread buffers**, and Z **merge buffers**. The measured times include disk I/O and index verification.
 
 Some observations:
 * Speed depends mostly on the number of temporary files. Having less files (`b256m6` or `b512m5`) leads to faster merging times. Run buffers should be smaller than thread buffers.
