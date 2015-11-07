@@ -46,6 +46,7 @@
 
 * Option to load the BWT into a single array to speed up queries.
 * New query: extract a sequence based on the lexicographic rank of a suffix.
+* Formats: RopeBWT2.
 * RA/BWT merging using more than two threads.
 * `bwt_convert`, `bwt_merge`: Input from stdin / output to stdout.
 * `bwt_merge`: Different options for where the sequences from `input2` are inserted:
@@ -58,3 +59,4 @@
   * all intermediate results
 * `bwt_merge`: Option to use different merge parameters for each merge.
 * `bwt_convert`: Build rank/select only when necessary.
+* `bwt_convert`: Convert between formats without loading the BWT to memory.
