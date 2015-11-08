@@ -8,7 +8,7 @@
 
 * The first actual release.
 * File formats:
-  * Support for the RopeBWT format (very similar to the SGA format).
+  * Support for the [RopeBWT](https://github.com/lh3/ropebwt) format (very similar to the SGA format).
   * Faster writing in the SGA format.
 * `bwt_merge`: Several improvements:
   * Multiple input files in different formats.
@@ -46,7 +46,7 @@
 
 * Option to load the BWT into a single array to speed up queries.
 * New query: extract a sequence based on the lexicographic rank of a suffix.
-* Formats: RopeBWT2.
+* More formats: [RopeBWT2](https://github.com/lh3/ropebwt2), [BEETL](https://github.com/BEETL/BEETL)
 * RA/BWT merging using more than two threads.
 * `bwt_convert`, `bwt_merge`: Input from stdin / output to stdout.
 * `bwt_merge`: Different options for where the sequences from `input2` are inserted:
