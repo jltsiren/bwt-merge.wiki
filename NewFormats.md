@@ -1,4 +1,4 @@
-BWT-merge reads and writes many different BWT formats. This document describes how to add support to a hypothetical `FooFormat`.
+BWT-merge reads and writes many different BWT formats. This document describes how to add support for a hypothetical `FooFormat`. Remember to mention the format in README.md and on page [[BWTFormats]].
 
 * The header has three fields:
   * `uint64_t bases` is the number of **characters** in the BWT.
@@ -122,7 +122,34 @@ FooFormat::write(std::ofstream& out, const BlockArray& data, const NativeHeader&
 }
 ```
 
+Add the following line to `formatExists()`:
+
+```
+ || (format == FooFormat::tag)
+```
+
+Add the following line to `printFormats()` under formats using sorted alphabet:
+
+```
+  printFormat<FooFormat>(stream);
+```
+
 ## fmi.cpp
 
-## Wiki
+Add the following lines to `serialize()`:
 
+```
+  else if(format == FooFormat::tag)
+  {
+    fmi.serialize<FooFormat>(filename);
+  }
+```
+
+Add the following lines to `load()`:
+
+```
+  else if(format == FooFormat::tag)
+  {
+    fmi.load<FooFormat>(filename);
+  }
+```
