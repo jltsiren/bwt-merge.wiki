@@ -86,6 +86,17 @@ class CumulativeArray
 
 ### Alphabet
 
-## Adding new formats
+`Alphabet` is a mapping between **characters** (bytes) and **comp values** (integers from `0` to `sigma - 1`). The range of comp values must be **contiguous**, but more than one character can map to the same comp value.
 
-FIXME
+```
+class Alphabet
+{
+  sdsl::int_vector<8>  char2comp, comp2char;
+  sdsl::int_vector<64> C;
+  size_type            sigma;
+};
+```
+
+* `char2comp` is an array of size `256` that maps **characters to comp values**.
+* `comp2char` is an array of size `sigma` that maps each comp value to the **canonical character** representing it.
+* `C` is an array of size `sigma + 1`. Value `C[i]` is the number of comp values from `0` to `i - 1` in the BWT.
