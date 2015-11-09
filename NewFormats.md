@@ -61,13 +61,13 @@ FooFormat::read(std::ifstream& in, BlockArray& data, sdsl::int_vector<64>& count
   sdsl::read_member(sequences, in);
   sdsl::read_member(bytes, in);
 
-  // Read the data. Low 3 bits of each byte represent the comp value and high 5 bits the run length.
+  // Read the data.
   RunBuffer run_buffer;
-  uint8_t* buffer = new uint8_t[MEGABYTE];
+  std::vector<uint8_t> buffer(MEGABYTE);
   for(size_type offset = 0; offset < bytes; offset += MEGABYTE)
   {
     size_type buffer_size = std::min(MEGABYTE, bytes - offset);
-    in.read((char*)buffer, buffer_size);
+    in.read((char*)(buffer.data()), buffer_size);
     for(size_type i = 0; i < buffer_size; i++)
     {
       if(run_buffer.add(buffer[i] & 0x7, buffer[i] >> 3))
@@ -80,13 +80,45 @@ FooFormat::read(std::ifstream& in, BlockArray& data, sdsl::int_vector<64>& count
   run_buffer.flush();
   Run::write(data, run_buffer.run);
   counts[run_buffer.run.first] += run_buffer.run.second;
-  delete[] buffer; buffer = 0; 
 }
 
 void
 FooFormat::write(std::ofstream& out, const BlockArray& data, const NativeHeader& info)
 {
-  PlainData<IntVectorBuffer<comp_type>>::write(out, data, Alphabet(RFMData::SIGMA), info);
+  // Count the number of bytes/runs.
+  uint64_t bytes = 0;
+  size_type rle_pos = 0;
+  while(rle_pos < data.size())
+  {
+    range_type run = Run::read(data, rle_pos);
+    bytes += (run.second + 30) / 31;
+  }
+
+  // Write the header.
+  uint64_t bases = info.bases, sequences = info.sequences;
+  sdsl::write_member(bases, out);
+  sdsl::write_member(sequences, out);
+  sdsl::write_member(bytes, out);
+
+  // Write the BWT.
+  rle_pos = 0;
+  std::vector<uint8_t> buffer; buffer.reserve(MEGABYTE);
+  while(rle_pos < data.size())
+  {
+    range_type run = Run::read(data, rle_pos);
+    while(run.second > 0)
+    {
+      size_type run_length = std::min(run.second, (size_type)31);
+      buffer.push_back(run.first | (run_length << 3));
+      run.second -= run_length;
+      if(buffer.size() >= MEGABYTE)
+      {
+        out.write((char*)(buffer.data()), buffer.size());
+        buffer.clear();
+      }
+    }
+  }
+  out.write((char*)(buffer.data()), buffer.size());
 }
 ```
 
