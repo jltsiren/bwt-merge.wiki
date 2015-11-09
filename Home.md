@@ -2,6 +2,7 @@
 
 * [[BWT construction|BWTConstruction]]
 * [[BWT formats|BWTFormats]]
+* [[Adding new formats|NewFormats]]
 * [[Performance|Performance]]
 * [[Version history|VersionHistory]]
 
