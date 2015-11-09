@@ -19,7 +19,24 @@ The native format of BWT-merge uses numeric values 0-5 as its internal alphabet.
 
 ## Native format
 
-A BWT/FMI file in the native format contains the header, the BWT data, the rank/select indexes, and the alphabet.
+A BWT/FMI file in the native format contains the **header**, the BWT **data**, the **rank/select indexes**, and the **alphabet**.
+
+```
+  // Header
+  NativeHeader                     header;
+
+  // Data
+  BlockArray                       data;
+
+  // Rank/select indexes
+  CumulativeArray                  samples[6];
+  sdsl::sd_vector<>                block_boundaries;
+  sdsl::sd_vector<>::rank_1_type   block_rank;
+  sdsl::sd_vector<>::select_1_type block_select;
+
+  // Alphabet
+  Alphabet                         alpha;
+```
 
 ### Header
 
@@ -33,26 +50,41 @@ struct NativeHeader
 };
 ```
 
-* `tag` identifies the file format. Its value must be `0x54574221`, which translates into `!BWT`.
+* `tag` identifies the **file format**. Its value must be `0x54574221`, which translates into `!BWT`.
 * `flags` is used to encode various information. Only 8 bits are used at the moment.
-  * The low 8 bits identify the alphabet. Value `0` indicates the default alphabet, while value `1` indicates a sorted alphabet.
-* `sequences` is the number of sequences in the BWT.
-* `bases` is the number of bases (characters) in the BWT, including the endmarkers.
+  * The low 8 bits identify the alphabet. Value `0` indicates the **default alphabet**, while value `1` indicates a **sorted alphabet**.
+* `sequences` is the number of **sequences** in the BWT.
+* `bases` is the number of bases (**characters**) in the BWT, including the endmarkers.
 
 ### Data
 
 The BWT is **run-length encoded** using a byte-level code (`struct Run`). The data is stored in **64-byte blocks** and **8-megabyte pages** (`struct BlockArray`). The encoding of a run never crosses block boundaries.
 
-* `uint64_t bytes` is the number of bytes in the encoding.
-* The pages containing the encoding. The last page must be padded (with any byte values) if it is not full.
+* `uint64_t bytes` is the number of **bytes** in the encoding.
+* The **pages** containing the encoding. The last page must be **padded** (with any byte values) if it is not full.
 
 Each **run** is a pair (`c`, `l`)*, where `c` is a **comp value** and `l` is the **length** of the run. If `l <= 41`, the run is encoded in a single byte as `6 * (l - 1) + c`. Otherwise the first byte is `6 * 41 + c`, and the following bytes encode the remaining run length `l - 42` (`struct ByteCode`). In that encoding, the low 7 bits of each byte contain data, while the high bit tells whether the encoding continues in the next byte (`1`) or not (`0`). The encoding starts with the **least significant 7 bits** and continues upwards.
 
 ### Rank/select indexes
 
-### Alphabet
+`CumulativeArray` encodes the **prefix sums** of an array of `m_size` unsigned integers. Each **element** `A[i]` is encoded in **unary** as `A[i]` 0-bits (**items**), followed by an 1-bit.
 
-### 
+```
+class CumulativeArray
+{
+  sdsl::sd_vector<>                data;
+  sdsl::sd_vector<>::rank_1_type   rank;
+  sdsl::sd_vector<>::select_1_type select_1;
+  sdsl::sd_vector<>::select_0_type select_0;
+  size_type                        m_size;
+};
+```
+
+* `samples[c]` encodes the number of **occurrences** of comp value `c` in the BWT. Each element represents a **block**.
+* `block_boundaries` is a bitvector of length `bases`. The **last character** encoded in each block is marked with an 1-bit.
+* `block_rank` and `block_select` are rank/select indexes for `block_boundaries`.
+
+### Alphabet
 
 ## Adding new formats
 
