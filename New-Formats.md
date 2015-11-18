@@ -1,4 +1,4 @@
-BWT-merge reads and writes many different BWT formats. This document describes how to add support for a hypothetical `FooFormat`. Remember to mention the format in README.md and on page [[BWTFormats]].
+BWT-merge reads and writes many different BWT formats. This document describes how to add support for a hypothetical `FooFormat`. Remember to mention the format in README.md and on page [[BWT Formats]].
 
 * The header has three fields:
   * `uint64_t bases` is the number of **characters** in the BWT.
