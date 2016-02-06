@@ -63,7 +63,7 @@ The BWT is **run-length encoded** using a byte-level code (`struct Run`). The da
 * `uint64_t bytes` is the number of **bytes** in the encoding.
 * The **pages** containing the encoding. The last page must be **padded** (with any byte values) if it is not full.
 
-Each **run** is a pair (`c`, `l`)*, where `c` is a **comp value** and `l` is the **length** of the run. If `l <= 41`, the run is encoded in a single byte as `6 * (l - 1) + c`. Otherwise the first byte is `6 * 41 + c`, and the following bytes encode the remaining run length `l - 42` (`struct ByteCode`). In that encoding, the low 7 bits of each byte contain data, while the high bit tells whether the encoding continues in the next byte (`1`) or not (`0`). The encoding starts with the **least significant 7 bits** and continues upwards.
+Each **run** is a pair (`c`, `l`), where `c` is a **comp value** and `l` is the **length** of the run. If `l <= 41`, the run is encoded in a single byte as `6 * (l - 1) + c`. Otherwise the first byte is `6 * 41 + c`, and the following bytes encode the remaining run length `l - 42` (`struct ByteCode`). In that encoding, the low 7 bits of each byte contain data, while the high bit tells whether the encoding continues in the next byte (`1`) or not (`0`). The encoding starts with the **least significant 7 bits** and continues upwards.
 
 ### Rank/select indexes
 
